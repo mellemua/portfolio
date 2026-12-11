@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Djélani Pinel-Fereol – Portfolio</title>
+<meta name="description" content="Portfolio de Djélani Pinel-Fereol, alternant chez CFI : installation de Windows 11 et SAV informatique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F5F9;
+    --surface: #FFFFFF;
+    --ink: #14213D;
+    --muted: #5B6682;
+    --line: #D5DBE8;
+    --accent: #3A5BFF;
+    --accent-ink: #FFFFFF;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1628; --surface: #172039; --ink: #E8ECF7;
+      --muted: #9AA5C4; --line: #2A3558; --accent: #7C93FF; --accent-ink: #0F1628;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Navigation */
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 1.1rem; padding-bottom: 1.1rem; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-weight: 800; text-decoration: none; font-size: 1.15rem; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+
+  /* Accueil */
+  .hero { padding: 5rem 0 4rem; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.8rem, 10vw, 7.5rem); line-height: .95; letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+  .hero .role { margin-top: 1.5rem; font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--accent); }
+  .hero p.lead { max-width: 36rem; margin-top: 1rem; font-size: 1.2rem; color: var(--muted); }
+  .hero .actions { margin-top: 2rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: .75rem 1.25rem; border-radius: 999px;
+    font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+    background: transparent; color: var(--ink); font-family: var(--body); font-size: 1rem; cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* Sections */
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 2rem; }
+  h3 { font-family: var(--display); font-size: 1.25rem; line-height: 1.25; }
+
+  /* Alternance */
+  .company { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); margin-bottom: 1.5rem; }
+  .company .name { font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
+  .company .meta { color: var(--muted); }
+  .missions { list-style: none; border-left: 2px solid var(--line); margin-left: .4rem; }
+  .missions li { position: relative; padding: 0 0 2rem 1.5rem; }
+  .missions li::before {
+    content: ""; position: absolute; left: -.5rem; top: .55rem;
+    width: .75rem; height: .75rem; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .missions li.now::before { background: var(--accent); }
+  .missions .when { color: var(--muted); font-size: .95rem; }
+  .missions p { color: var(--muted); margin-top: .35rem; max-width: 38rem; }
+
+  /* Projets (vide) */
+  .empty { border: 2px dashed var(--line); border-radius: 12px; padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); }
+  .empty strong { display: block; color: var(--ink); font-family: var(--display); font-size: 1.2rem; margin-bottom: .35rem; }
+
+  .projects { list-style: none; }
+  .project { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .project > div { flex: 1; min-width: 16rem; }
+  .project p { color: var(--muted); max-width: 38rem; margin: .4rem 0 .75rem; }
+  .tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .tag { font-size: .85rem; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); }
+
+  /* CV */
+  .cv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .cv-head h2 { margin-bottom: 0; }
+  .cv { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+  .cv h3.group { margin-bottom: 1.25rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+  .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: .4rem; margin-bottom: 2.5rem; }
+  .timeline li { position: relative; padding: 0 0 1.75rem 1.5rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -.5rem; top: .55rem;
+    width: .75rem; height: .75rem; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline .when { color: var(--muted); font-size: .95rem; }
+  .timeline .where { font-weight: 600; }
+  .timeline p { color: var(--muted); margin-top: .35rem; max-width: 36rem; }
+  .side ul { list-style: none; margin-bottom: 2rem; }
+  .side li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+
+  /* Contact */
+  .contact p { max-width: 32rem; color: var(--muted); margin-bottom: 1rem; }
+  .contact .big { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 5vw, 2.6rem); letter-spacing: -0.02em; word-break: break-word; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .cv { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero { padding: 3rem 0 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn:hover { transform: none; }
+  }
+  @media print {
+    header.top, .hero, #alternance, #projets, #contact, footer, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    section { border: 0; padding: 1rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil">Djélani P.-F.</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#alternance">Alternance</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== ACCUEIL ===== -->
+  <div class="wrap" id="accueil">
+    <div class="hero">
+      <h1>Djélani<br>Pinel-Fereol</h1>
+      <p class="role">Étudiant en BTS SIO, alternant chez CFI</p>
+      <p class="lead">Je m’occupe de l’installation de Windows 11 et du service après-vente : je répare des PC et d’autres appareils électroniques.</p>
+      <div class="actions">
+        <a class="btn primary" href="#alternance">Voir mon alternance</a>
+        <a class="btn" href="#cv">Consulter mon CV</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ALTERNANCE ===== -->
+  <section id="alternance">
+    <div class="wrap">
+      <h2>Mon alternance</h2>
+      <div class="company">
+        <span class="name">CFI</span>
+        <span class="meta">Alternance</span>
+      </div>
+
+      <ul class="missions">
+        <li class="now">
+          <h3>Service après-vente (SAV)</h3>
+          <div class="when">Aujourd’hui</div>
+          <p>Je répare des PC et d’autres appareils électroniques.</p>
+        </li>
+        <li>
+          <h3>Installation de Windows 11 pour Pôle emploi</h3>
+          <div class="when">Mission précédente</div>
+          <p>J’ai installé Windows 11 sur des PC ASUS destinés à Pôle emploi.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== PROJETS (vide : à remplir) ===== -->
+  <section id="projets">
+    <div class="wrap">
+      <h2>Projets</h2>
+      <ul class="projects">
+        <li class="project">
+          <div>
+            <h3>Encyclopédie Venom</h3>
+            <p>Site encyclopédique sur Venom, l’antagoniste de Spider-Man chez Marvel. Une page principale avec sa fiche d’identité, et une page pour chacun des quatre auteurs qui ont marqué le personnage : David Michelinie, Todd McFarlane, Donny Cates et Al Ewing.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          </div>
+          <a class="btn primary" href="https://mellemua.github.io/encyclop-die-Venom/" target="_blank" rel="noopener">Voir le projet</a>
+        </li>
+      </ul>
+
+      <!--
+        Pour ajouter un autre projet, copie un bloc <li class="project"> ci-dessus
+        et change le titre, la description et le lien.
+      -->
+    </div>
+  </section>
+
+  <!-- ===== CV ===== -->
+  <section id="cv">
+    <div class="wrap">
+      <div class="cv-head">
+        <h2>Curriculum vitae</h2>
+        <button class="btn no-print" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+      </div>
+
+      <div class="cv">
+        <div>
+          <h3 class="group">Expériences</h3>
+          <ul class="timeline">
+            <li>
+              <div class="when">Aujourd’hui</div>
+              <div class="where">Alternant SAV, CFI</div>
+              <p>Réparation de PC et d’autres appareils électroniques.</p>
+            </li>
+            <li>
+              <div class="where">Alternant, CFI</div>
+              <p>Installation de Windows 11 sur des PC ASUS pour Pôle emploi.</p>
+            </li>
+          </ul>
+
+          <h3 class="group">Formation</h3>
+          <ul class="timeline">
+            <li>
+              <div class="when">En cours, 1re année</div>
+              <div class="where">BTS SIO (Services informatiques aux organisations)</div>
+              <p>Formation en alternance chez CFI.</p>
+            </li>
+            <li>
+              <div class="where">Baccalauréat obtenu</div>
+            </li>
+            <li>
+              <div class="where">Brevet des collèges obtenu</div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="side">
+          <h3 class="group">Compétences</h3>
+          <ul>
+            <li>Installation de Windows 11</li>
+            <li>Dépannage et réparation de PC</li>
+            <li>Réparation d’appareils électroniques</li>
+          </ul>
+
+          <h3 class="group">Langues</h3>
+          <ul>
+            <li>Français</li>
+          </ul>
+
+          <h3 class="group">Centres d’intérêt</h3>
+          <ul>
+            <li>Sport</li>
+            <li>Lecture de comics</li>
+            <li>Sorties entre amis</li>
+            <li>Jeux vidéo</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Une question, une proposition ? Écris-moi par e-mail.</p>
+      <a class="big" href="mailto:dpinelfereol@gmail.com">dpinelfereol@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Djélani Pinel-Fereol</div>
+</footer>
+
+</body>
+</html>
